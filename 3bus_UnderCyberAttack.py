@@ -1,5 +1,9 @@
 """
-Eq. (11), descriptor form:
+Three-bus grid under a dynamic load-altering attack (D-LAA), following Amini et al. (2018).
+Compromised load at bus 3 follows generator 1 frequency with gain K^L. The script finds the
+critical gain K^L* where the system becomes unstable and simulates a stable and an unstable case.
+
+Eq. (11) of Amini et al., descriptor form:
 
     [ I 0 0 ] [ δ' ]   [    0          I        0   ] [ δ ]   [      0        ]
     [ 0 M 0 ] [ ω' ] = [ K^I - B^GG  K^P - D  -B^GL ] [ ω ] + [      0        ]
@@ -23,7 +27,7 @@ B_GL = np.array([[b13],
 B_LG = B_GL.T # transpose = mirrored
 B_LL = np.array([[-(b13 + b23)]])
 
-# Sign convention for B (see note in the reply).
+# Sign convention for B.
 #   B_SIGN = +1 : B = Im(Y-bus) (diagonal negative). This is what the paper's numbers use;
 #                 with it, Eq. (11) reproduces the paper's poles (12) and Table I exactly.
 #   B_SIGN = -1 : B = -Im(Y-bus) (diagonal positive, the usual DC power-flow B').
@@ -32,8 +36,8 @@ B_SIGN = +1
 B_GG, B_GL, B_LG, B_LL = (B_SIGN * X for X in (B_GG, B_GL, B_LG, B_LL))
 
 victim, sensor = 0, 0             # load bus 3 (only load bus) / generator bus 1
-K_attack = 2.0                    # <-- stable example attack gain K^L_31
-K_unstable = 5.0                  # <-- unstable example: any value above K^L* (~3.8)
+K_attack = 2.0                    # stable example attack gain K^L_31
+K_unstable = 5.0                  # unstable example: any value above K^L* (~3.8)
 eps = 0.1                         # small load step ε at the victim (pu)
 t_eps = 1.0                       # time of the step (s)
 f_nom, w_max = 60.0, 0.083        # nominal Hz; protection threshold (5 Hz) in pu

@@ -2,14 +2,14 @@
 Resonance demo: a data-centre load that oscillates at a chosen frequency,
 connected to the 2-bus model with PI frequency control.
 
-Model (same as your 2-bus work):
+Single-generator swing-equation model with PI frequency control:
     d(delta)/dt = omega
     M d(omega)/dt = KI*delta + (KP - d)*omega - P_L(t)
 
 Mass-spring-damper mapping:
     m = M,   c = d - KP (total damping),   k = -KI (spring)
 
-CHANGE THE SETTINGS BELOW AND RE-RUN.
+Edit the settings below and re-run.
 """
 
 import numpy as np
@@ -18,13 +18,13 @@ from scipy.integrate import solve_ivp
 from scipy.signal import square
 
 # ===================== SETTINGS =====================
-F_DC = 2.6        # data-centre oscillation frequency [Hz]  <-- try 0.5, 2.6, 6
+F_DC = 2.6        # data-centre oscillation frequency [Hz], e.g. 0.5, 2.6, 6
 SHAPE = "sine"    # "sine" or "square" (square = training-style on/off load)
 AMP = 0.1         # size of the load swing [pu]
 
 M = 0.125         # inertia
 d = 0.125         # load damping
-KP = -0.3         # proportional gain (your original -2 is very well damped)
+KP = -0.3         # proportional gain (-2 from Amini et al. is heavily damped; -0.3 makes resonance visible)
 KI = -35          # integral gain
 
 T_ON = 3          # time the data-centre oscillation starts [s]
@@ -99,7 +99,7 @@ for a in ax[:2]:
 ax[2].plot(f, gain, color="#52514e", lw=2, label="theory: |omega / P_L|")
 ax[2].axvline(fn, color="#9a9992", ls="--", lw=1, label=f"natural frequency {fn:.2f} Hz")
 ax[2].plot(F_DC, omega_amp / AMP, "o", color="#eb6834", ms=9,
-           label=f"your simulation at {F_DC} Hz")
+           label=f"simulation at {F_DC} Hz")
 if SHAPE == "square":
     for h in [3, 5]:  # odd harmonics of a square wave
         ax[2].axvline(h * F_DC, color="#1baf7a", ls=":", lw=1.5)

@@ -1,12 +1,14 @@
 """
-AI data-centre load in the second-order model, in place of the dynamic load-altering attack.
+Three-bus grid driven by a synthetic AI data-centre load, in place of the load-altering attack.
+Grid model and parameters: Amini et al. (2018), Eq. (11) with K^L = 0.
+Load model: Ko & Zhu (2025), Eqs. 1-12 and Table I.
 """
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.linalg import expm
 
 # ======================================================================
-# 1. Grid: same parameters as eq11_three_bus.py
+# 1. Grid: same parameters as 3bus_UnderCyberAttack.py
 # ======================================================================
 m  = np.array([0.125, 0.034])     # inertia
 d  = np.array([0.125, 0.068])     # damping
